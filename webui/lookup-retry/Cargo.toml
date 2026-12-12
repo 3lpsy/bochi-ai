@@ -1,0 +1,11 @@
+[package]
+name = "bochi-ai-webui-lookup-retry"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+dioxus.workspace = true
+
+[lints]
+workspace = true

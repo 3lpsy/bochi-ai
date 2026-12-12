@@ -1,0 +1,14 @@
+[package]
+name = "bochi-ai-webui-account-state"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+chrono.workspace = true
+
+[lints]
+workspace = true

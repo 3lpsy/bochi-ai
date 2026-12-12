@@ -1,0 +1,1840 @@
+# Declarative `forge-ci uishot` manifest covering bochi-ai web UI routes, tabs, drawers, modals, and states.
+schema = 1
+mode = "http-mock"
+dist = "dist-preview"
+base_path = "/"
+fixtures_cmd = ["cargo", "run", "--locked", "--quiet", "-p", "bochi-ai-ui-fixtures", "--"]
+viewports = ["desktop", "mobile"]
+
+# --- Authentication & Role-Gated Access ---
+
+[[shots]]
+name = "signin"
+route = "/signin"
+scenario = "signed-out"
+wait_for = ".auth-primary"
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "signin-bootstrap"
+route = "/signin"
+scenario = "bootstrap"
+wait_for = ".auth-card ol"
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "signin-oidc-disabled"
+route = "/signin"
+scenario = "oidc-disabled"
+wait_for = ".auth-note"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "signin-auth-error"
+route = "/signin"
+scenario = "auth-error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "signin-recovery"
+route = "/signin/recovery"
+scenario = "signed-out"
+wait_for = ".auth-card form"
+clip = "viewport"
+
+[[shots]]
+name = "session-error"
+route = "/"
+scenario = "session-error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "member-access"
+route = "/"
+scenario = "member"
+wait_for = "main.member .facts-row"
+clip = "viewport"
+
+[[shots]]
+name = "team-admin-access"
+route = "/"
+scenario = "team-admin"
+wait_for = "main.member table.data-table"
+
+# --- Shell Overlays & Not Found ---
+
+[[shots]]
+name = "shell-sidebar-collapsed"
+route = "/"
+scenario = "default"
+wait_for = ".stat-grid"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Collapse sidebar']" },
+  { wait_for = ".console.compact" },
+]
+
+[[shots]]
+name = "shell-session-menu"
+route = "/"
+scenario = "default"
+wait_for = ".rail-footer"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".rail-footer" },
+  { wait_for = "#session-menu" },
+]
+
+[[shots]]
+name = "shell-mobile-nav"
+route = "/"
+scenario = "default"
+wait_for = "#nav-trigger"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = "#nav-trigger" },
+  { wait_for = "#nav-dialog[open]" },
+]
+
+[[shots]]
+name = "not-found"
+route = "/missing-route"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Observe: Overview, Requests, Captures, Usage, Audit ---
+
+[[shots]]
+name = "overview"
+route = "/"
+scenario = "default"
+wait_for = ".overview-grid"
+
+[[shots]]
+name = "overview-empty"
+route = "/"
+scenario = "empty"
+wait_for = ".overview-grid"
+
+[[shots]]
+name = "overview-error"
+route = "/"
+scenario = "error"
+wait_for = ".error-state"
+allow_errors = true
+
+[[shots]]
+name = "requests-list"
+route = "/requests"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "requests-empty"
+route = "/requests"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "requests-detail-drawer"
+route = "/requests?request=req-20261205-001"
+scenario = "default"
+wait_for = "dialog.drawer[open]"
+clip = "viewport"
+
+[[shots]]
+name = "requests-full-list"
+route = "/requests/full"
+scenario = "default"
+wait_for = ".capture-results"
+
+[[shots]]
+name = "requests-full-capture-messages"
+route = "/requests/full?capture=req-20261205-001"
+scenario = "default"
+wait_for = ".capture-title"
+
+[[shots]]
+name = "requests-full-capture-raw"
+route = "/requests/full?capture=req-20261205-001"
+scenario = "default"
+wait_for = ".capture-mode"
+viewports = ["desktop"]
+actions = [
+  { click = ".capture-mode button:nth-child(2)" },
+  { wait_for = ".capture-reader pre" },
+]
+
+[[shots]]
+name = "requests-full-capture-archived"
+route = "/requests/full?capture=req-20261205-002"
+scenario = "default"
+wait_for = ".capture-retention"
+viewports = ["desktop"]
+
+[[shots]]
+name = "requests-conversation"
+route = "/requests/conversations/conv-20261205-01?turn=req-20261205-001"
+scenario = "default"
+wait_for = ".capture-title"
+
+[[shots]]
+name = "usage"
+route = "/usage"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "usage-by-model-spend"
+route = "/usage?by=model&metric=spend"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+viewports = ["desktop"]
+
+[[shots]]
+name = "usage-empty"
+route = "/usage"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "audit-list"
+route = "/audit"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "audit-empty"
+route = "/audit"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+# --- Models: Models, Providers, Subscriptions, Pools, Quotas, Playground ---
+
+[[shots]]
+name = "models-list"
+route = "/models"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "models-empty"
+route = "/models"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "models-new-presets"
+route = "/models/new"
+scenario = "default"
+wait_for = ".page-header"
+
+[[shots]]
+name = "models-new-form"
+route = "/models/new/claude-sonnet-5-5"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "models-detail"
+route = "/models/claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+
+[[shots]]
+name = "models-detail-test-drawer"
+route = "/models/claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem']:nth-child(3)" },
+  { wait_for = "dialog.drawer[open]" },
+]
+
+[[shots]]
+name = "models-edit"
+route = "/models/claude-opus-5-5/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "providers-list"
+route = "/providers"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "providers-empty"
+route = "/providers"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "providers-new-catalog"
+route = "/providers/new"
+scenario = "default"
+wait_for = ".tile-grid"
+
+[[shots]]
+name = "providers-new-form"
+route = "/providers/new/anthropic-api"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "providers-detail"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+
+[[shots]]
+name = "providers-detail-models"
+route = "/providers/anthropic?tab=models"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "providers-detail-set-key-modal"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(2)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "providers-edit"
+route = "/providers/anthropic/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-list"
+route = "/subscriptions"
+scenario = "default"
+wait_for = ".account-grid"
+
+[[shots]]
+name = "subscriptions-empty"
+route = "/subscriptions"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-new-pick"
+route = "/subscriptions/new"
+scenario = "default"
+wait_for = ".wizard"
+
+[[shots]]
+name = "subscriptions-wizard-plan"
+route = "/subscriptions/new?account=claude-max-ada&step=plan"
+scenario = "default"
+wait_for = ".wizard-step"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-wizard-pool"
+route = "/subscriptions/new?account=claude-max-ada"
+scenario = "default"
+wait_for = ".pool-choices"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-wizard-models"
+route = "/subscriptions/new?account=claude-max-ada&pool=claude-max-20x"
+scenario = "default"
+wait_for = ".model-choices"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-wizard-done"
+route = "/subscriptions/new?account=claude-max-ada&pool=claude-max-20x&step=done"
+scenario = "default"
+wait_for = ".wizard"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-quota"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+
+[[shots]]
+name = "subscriptions-detail-usage"
+route = "/subscriptions/claude-max-ada?tab=usage"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-pools"
+route = "/subscriptions/claude-max-ada?tab=pools"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-credential"
+route = "/subscriptions/claude-max-ada?tab=credential"
+scenario = "default"
+wait_for = ".credential-panel"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-reauth-modal"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.modal[open] #reauth-paste" },
+]
+
+[[shots]]
+name = "subscriptions-detail-import-modal"
+route = "/subscriptions/claude-max-ada?tab=credential"
+scenario = "default"
+wait_for = ".credential-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".credential-panel .page-actions button:nth-child(2)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "subscriptions-edit"
+route = "/subscriptions/claude-max-ada/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "pools-list"
+route = "/pools"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "pools-empty"
+route = "/pools"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "pools-new"
+route = "/pools/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "pools-detail-members"
+route = "/pools/claude-max-20x"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+
+[[shots]]
+name = "pools-detail-preview"
+route = "/pools/claude-max-20x?tab=routing-preview"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "pools-detail-settings"
+route = "/pools/claude-max-20x?tab=settings"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+
+[[shots]]
+name = "pools-edit"
+route = "/pools/claude-max-20x/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "quotas-list"
+route = "/quotas"
+scenario = "default"
+wait_for = ".page-header"
+
+[[shots]]
+name = "quotas-empty"
+route = "/quotas"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "quotas-detail"
+route = "/quotas/claude-max-ada"
+scenario = "default"
+wait_for = ".panel-grid"
+
+[[shots]]
+name = "playground"
+route = "/playground"
+scenario = "default"
+wait_for = ".play-layout"
+clip = "viewport"
+
+[[shots]]
+name = "playground-mobile-settings"
+route = "/playground"
+scenario = "default"
+wait_for = ".play-settings-open"
+viewports = ["mobile"]
+clip = "viewport"
+actions = [
+  { click = ".play-settings-open" },
+  { wait_for = "dialog.drawer[open]" },
+]
+
+# --- Access: Keys, Teams, Users, Budgets, Policies ---
+
+[[shots]]
+name = "keys-list"
+route = "/keys"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "keys-empty"
+route = "/keys"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "keys-new"
+route = "/keys/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "keys-detail-overview"
+route = "/keys/vk-3f9a8c21e0d4b7a1"
+scenario = "default"
+wait_for = ".panel-grid"
+
+[[shots]]
+name = "keys-detail-settings"
+route = "/keys/vk-3f9a8c21e0d4b7a1?tab=settings"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "keys-detail-revoke-modal"
+route = "/keys/vk-3f9a8c21e0d4b7a1"
+scenario = "default"
+wait_for = ".panel-grid"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "keys-edit"
+route = "/keys/vk-3f9a8c21e0d4b7a1/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-list"
+route = "/teams"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "teams-empty"
+route = "/teams"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-new"
+route = "/teams/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "teams-detail-members"
+route = "/teams/engineering"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "teams-detail-add-member-modal"
+route = "/teams/engineering"
+scenario = "default"
+wait_for = ".section-bar button.primary"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".section-bar button.primary" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "teams-detail-keys"
+route = "/teams/engineering?tab=virtual-keys"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-detail-spend"
+route = "/teams/engineering?tab=spend"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-detail-settings"
+route = "/teams/engineering?tab=settings"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-edit"
+route = "/teams/engineering/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "users-list"
+route = "/users"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "users-empty"
+route = "/users"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "users-new"
+route = "/users/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "users-detail"
+route = "/users/ada"
+scenario = "default"
+wait_for = ".facts-row"
+
+[[shots]]
+name = "users-edit"
+route = "/users/ada/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "budgets-list"
+route = "/budgets"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "budgets-empty"
+route = "/budgets"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "budgets-new"
+route = "/budgets/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "budgets-detail-keys"
+route = "/budgets/engineering-monthly"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+
+[[shots]]
+name = "budgets-detail-teams"
+route = "/budgets/engineering-monthly?tab=teams"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+
+[[shots]]
+name = "budgets-detail-test-charge-drawer"
+route = "/budgets/engineering-monthly"
+scenario = "default"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.drawer[open]" },
+]
+
+[[shots]]
+name = "budgets-edit"
+route = "/budgets/engineering-monthly/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+[[shots]]
+name = "policies-list"
+route = "/policies"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "policies-empty"
+route = "/policies"
+scenario = "empty"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "policies-new"
+route = "/policies/new"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "policies-detail"
+route = "/policies/engineering"
+scenario = "default"
+wait_for = ".settings-list"
+
+[[shots]]
+name = "policies-edit"
+route = "/policies/engineering/edit"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+
+# --- Settings: Gateway Settings, OIDC, API Reference ---
+
+[[shots]]
+name = "settings"
+route = "/settings"
+scenario = "default"
+wait_for = "form.form-page"
+
+[[shots]]
+name = "settings-error"
+route = "/settings"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "oidc"
+route = "/oidc"
+scenario = "default"
+wait_for = ".oidc-layout"
+
+[[shots]]
+name = "oidc-mapping-preview"
+route = "/oidc"
+scenario = "default"
+wait_for = "#preview-groups"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "#preview-groups", value = "bochi-admins" } },
+  { click = ".preview-form button[type='submit']" },
+  { wait_for = ".preview-result" },
+]
+
+[[shots]]
+name = "reference"
+route = "/reference"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+
+[[shots]]
+name = "reference-operation-drawer"
+route = "/reference?operation=OpenAI%20v1%20POST%20%2Fv1%2Fchat%2Fcompletions"
+scenario = "default"
+wait_for = "dialog.drawer[open]"
+clip = "viewport"
+
+# --- Full Coverage: Auth, Access & Shell Edge States ---
+
+[[shots]]
+name = "signin-bootstrap-fresh"
+route = "/signin"
+scenario = "bootstrap-fresh"
+wait_for = ".auth-card ol"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "signin-recovery-validation"
+route = "/signin/recovery"
+scenario = "signed-out"
+wait_for = ".auth-form"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".auth-form button[type='submit']" },
+  { wait_for = ".auth-form .field-error" },
+]
+
+[[shots]]
+name = "signin-recovery-invalid"
+route = "/signin/recovery"
+scenario = "signed-out"
+wait_for = "#bootstrap-token"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { fill = { selector = "#bootstrap-token", value = "wrong-bootstrap-token" } },
+  { click = ".auth-form button[type='submit']" },
+  { wait_for = ".auth-form .field-error" },
+]
+
+[[shots]]
+name = "team-admin-empty"
+route = "/"
+scenario = "team-admin-empty"
+wait_for = "main.member .empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Full Coverage: Observe Edge, Error & Interactive States ---
+
+[[shots]]
+name = "requests-custom-range"
+route = "/requests?range=custom&from=2026-12-01&to=2026-12-05"
+scenario = "default"
+wait_for = ".date-range #range-from"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#range-from" },
+  { wait_for = ".calendar" },
+]
+
+[[shots]]
+name = "requests-error"
+route = "/requests"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "requests-detail-drawer-failed"
+route = "/requests?request=req-20261205-003"
+scenario = "default"
+wait_for = "dialog.drawer[open] .notice.bad"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "requests-full-empty"
+route = "/requests/full"
+scenario = "empty"
+wait_for = ".capture-empty"
+viewports = ["desktop"]
+
+[[shots]]
+name = "requests-full-error"
+route = "/requests/full"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "requests-full-filter-invalid"
+route = "/requests/full"
+scenario = "default"
+wait_for = ".capture-filters"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "input[aria-label='Model']", value = "bad id!" } },
+  { click = ".capture-filters button[type='submit']" },
+  { wait_for = ".capture-filters .field-error" },
+]
+
+[[shots]]
+name = "requests-full-unarchive"
+route = "/requests/full?capture=req-20261205-002"
+scenario = "default"
+wait_for = ".capture-reader button.primary"
+viewports = ["desktop"]
+actions = [
+  { click = ".capture-reader button.primary" },
+  { wait_for = ".capture-mode" },
+]
+
+[[shots]]
+name = "requests-full-request-drawer"
+route = "/requests/full?capture=req-20261205-001"
+scenario = "default"
+wait_for = ".capture-reader .capture-toolbar button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".capture-reader .capture-toolbar button" },
+  { wait_for = "dialog.drawer[open]" },
+]
+
+[[shots]]
+name = "usage-error"
+route = "/usage"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "audit-error"
+route = "/audit"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+# --- Full Coverage: Models, Providers, Subscriptions, Pools, Quotas ---
+
+[[shots]]
+name = "models-new-blank-validation"
+route = "/models/new/blank"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "models-new-preset-not-found"
+route = "/models/new/unknown-preset"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "models-new-inline-provider-drawer"
+route = "/models/new/blank"
+scenario = "empty"
+wait_for = ".note.warn button"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".note.warn button" },
+  { wait_for = "dialog.drawer[open] .tile-grid" },
+]
+
+[[shots]]
+name = "models-new-inline-pool-drawer"
+route = "/models/new/blank"
+scenario = "empty"
+wait_for = "[aria-label='Target type'] button:nth-child(2)"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "[aria-label='Target type'] button:nth-child(2)" },
+  { wait_for = ".note.warn button" },
+  { click = ".note.warn button" },
+  { wait_for = "dialog.drawer[open] form.form-page" },
+]
+
+[[shots]]
+name = "models-detail-not-found"
+route = "/models/unknown-model"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "models-detail-pause-modal"
+route = "/models/claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem']:nth-child(4)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "models-detail-delete-modal"
+route = "/models/claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "models-detail-test-success"
+route = "/models/claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem']:nth-child(3)" },
+  { wait_for = "#test-key:not([disabled])" },
+  { click = "#test-key" },
+  { wait_for = "#test-key-option-0" },
+  { click = "#test-key-option-0" },
+  { click = ".test-drawer button.primary" },
+  { wait_for = ".test-drawer .note.good" },
+]
+
+[[shots]]
+name = "models-detail-test-error"
+route = "/models/claude-sonnet-5-5"
+scenario = "default"
+wait_for = ".model-panels"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem']:nth-child(3)" },
+  { wait_for = "#test-key:not([disabled])" },
+  { click = "#test-key" },
+  { wait_for = "#test-key-option-0" },
+  { click = "#test-key-option-0" },
+  { click = ".test-drawer button.primary" },
+  { wait_for = ".test-drawer .note.warn" },
+]
+
+[[shots]]
+name = "providers-new-not-found"
+route = "/providers/new/unknown-type"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "providers-new-validation"
+route = "/providers/new/llama-swap"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "providers-detail-subscription"
+route = "/providers/claude-subscription"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+
+[[shots]]
+name = "providers-detail-not-found"
+route = "/providers/unknown-provider"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "providers-detail-set-key-validation"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(2)" },
+  { wait_for = "dialog.modal[open]" },
+  { click = "dialog.modal[open] button.primary" },
+  { wait_for = "dialog.modal[open] .field-error" },
+]
+
+[[shots]]
+name = "providers-detail-delete-modal"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "providers-detail-delete-in-use"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open] input" },
+  { fill = { selector = "dialog.modal[open] input", value = "anthropic" } },
+  { click = "dialog.modal[open] button.danger" },
+  { wait_for = "dialog.modal[open] button.danger[disabled]" },
+]
+
+[[shots]]
+name = "providers-detail-test-toast"
+route = "/providers/anthropic"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = ".toast" },
+]
+
+[[shots]]
+name = "subscriptions-detail-warnings"
+route = "/subscriptions/claude-max-grace"
+scenario = "default"
+wait_for = ".note.warn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-unpooled"
+route = "/subscriptions/claude-pro-unpooled"
+scenario = "default"
+wait_for = ".note.warn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-unpooled-pools"
+route = "/subscriptions/claude-pro-unpooled?tab=pools"
+scenario = "default"
+wait_for = "[role='tabpanel'] .empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-detail-not-found"
+route = "/subscriptions/unknown-sub"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "subscriptions-detail-pause-modal"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(2)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "subscriptions-detail-delete-modal"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "subscriptions-detail-reauth-validation"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.modal[open] #reauth-paste" },
+  { fill = { selector = "#reauth-paste", value = "http://localhost:54545/callback?code=abc&state=wrong-state" } },
+  { click = "dialog.modal[open] button.primary" },
+  { wait_for = "dialog.modal[open] .field-error" },
+]
+
+[[shots]]
+name = "subscriptions-detail-reauth-plan-changed"
+route = "/subscriptions/claude-max-ada"
+scenario = "default"
+wait_for = ".quota-panel"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.modal[open] #reauth-paste" },
+  { fill = { selector = "#reauth-paste", value = "http://localhost:54545/callback?code=fixture123&state=connect-state-fixture-01" } },
+  { click = "dialog.modal[open] button.primary" },
+  { wait_for = "dialog.modal[open] .note.warn" },
+]
+
+[[shots]]
+name = "subscriptions-edit-plan-changed-modal"
+route = "/subscriptions/claude-max-ada/edit"
+scenario = "default"
+wait_for = "#sub-plan"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "#sub-plan" },
+  { wait_for = "#sub-plan-option-0" },
+  { click = "#sub-plan-option-0" },
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = "dialog.modal[open] .note.warn" },
+]
+
+[[shots]]
+name = "subscriptions-wizard-pick-selected"
+route = "/subscriptions/new?kind=claude"
+scenario = "default"
+wait_for = ".wizard-options"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-wizard-upload-validation"
+route = "/subscriptions/new?kind=claude&method=upload"
+scenario = "default"
+wait_for = ".wizard-options button.primary"
+viewports = ["desktop"]
+actions = [
+  { click = ".wizard-options button.primary" },
+  { wait_for = ".wizard-options .field-error" },
+]
+
+[[shots]]
+name = "subscriptions-wizard-signin"
+route = "/subscriptions/new?kind=claude"
+scenario = "default"
+wait_for = ".wizard-options button.primary"
+viewports = ["desktop"]
+actions = [
+  { click = ".wizard-options button.primary" },
+  { wait_for = ".signin-link" },
+]
+
+[[shots]]
+name = "subscriptions-wizard-callback"
+route = "/subscriptions/new?kind=claude"
+scenario = "default"
+wait_for = ".wizard-options button.primary"
+viewports = ["desktop"]
+actions = [
+  { click = ".wizard-options button.primary" },
+  { wait_for = ".signin-link button" },
+  { click = ".signin-link button" },
+  { wait_for = "#connect-paste" },
+]
+
+[[shots]]
+name = "subscriptions-wizard-restore-expired"
+route = "/subscriptions/new?step=signin"
+scenario = "default"
+wait_for = ".wizard .empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+[[shots]]
+name = "subscriptions-wizard-disabled-provider"
+route = "/subscriptions/new?kind=claude"
+scenario = "disabled-provider"
+wait_for = ".wizard-options .note.warn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "subscriptions-wizard-models-details-drawer"
+route = "/subscriptions/new?account=claude-max-ada&pool=claude-max-20x"
+scenario = "default"
+wait_for = ".model-choices li:last-child button.small"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".model-choices li:last-child button.small" },
+  { wait_for = "dialog.drawer[open] #candidate-context" },
+]
+
+[[shots]]
+name = "pools-new-validation"
+route = "/pools/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "pools-detail-not-found"
+route = "/pools/unknown-pool"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "pools-detail-delete-modal"
+route = "/pools/claude-max-20x"
+scenario = "default"
+wait_for = "[role='tabpanel']"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "pools-detail-empty-members"
+route = "/pools/claude-pro-empty"
+scenario = "default"
+wait_for = "[role='tabpanel'] .empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "pools-detail-empty-preview"
+route = "/pools/claude-pro-empty?tab=routing-preview"
+scenario = "default"
+wait_for = "[role='tabpanel'] .note.warn"
+viewports = ["desktop"]
+
+[[shots]]
+name = "quotas-detail-error"
+route = "/quotas/claude-max-grace"
+scenario = "default"
+wait_for = ".form-error"
+viewports = ["desktop"]
+
+[[shots]]
+name = "quotas-detail-not-found"
+route = "/quotas/unknown-account"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+
+# --- Full Coverage: Playground Request, Stream, Error & Validation States ---
+
+[[shots]]
+name = "playground-chat-stream"
+route = "/playground?model=claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-card"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = "#play-key:not([disabled])" },
+  { click = "#play-key" },
+  { wait_for = "#play-key-option-0" },
+  { click = "#play-key-option-0" },
+  { fill = { selector = "#play-message", value = "Check gateway pool health." } },
+  { click = ".chat-composer button[type='submit']" },
+  { wait_for = ".chat-facts" },
+]
+
+[[shots]]
+name = "playground-chat-response"
+route = "/playground?model=claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-card"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { wait_for = "#play-key:not([disabled])" },
+  { click = "#play-key" },
+  { wait_for = "#play-key-option-0" },
+  { click = "#play-key-option-0" },
+  { click = ".play-settings input[role='switch']" },
+  { fill = { selector = "#play-message", value = "Summarize gateway status." } },
+  { click = ".chat-composer button[type='submit']" },
+  { wait_for = ".chat-facts" },
+]
+
+[[shots]]
+name = "playground-chat-error"
+route = "/playground?model=claude-sonnet-5-5"
+scenario = "default"
+wait_for = ".model-card"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+actions = [
+  { wait_for = "#play-key:not([disabled])" },
+  { click = "#play-key" },
+  { wait_for = "#play-key-option-0" },
+  { click = "#play-key-option-0" },
+  { click = ".play-settings input[role='switch']" },
+  { fill = { selector = "#play-message", value = "Trigger upstream failure." } },
+  { click = ".chat-composer button[type='submit']" },
+  { wait_for = ".chat-message.failed" },
+]
+
+[[shots]]
+name = "playground-param-error"
+route = "/playground?model=claude-opus-5-5"
+scenario = "default"
+wait_for = ".model-card"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".play-params summary" },
+  { wait_for = "#play-temperature" },
+  { fill = { selector = "#play-temperature", value = "9" } },
+  { wait_for = ".play-params .field-error" },
+]
+
+[[shots]]
+name = "playground-load-error"
+route = "/playground"
+scenario = "error"
+wait_for = ".form-error"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+# --- Full Coverage: Access (Keys, Teams, Users, Budgets, Policies) ---
+
+[[shots]]
+name = "keys-new-validation"
+route = "/keys/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "keys-new-custom-options"
+route = "/keys/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "[aria-label='Model access'] button:nth-child(2)" },
+  { click = "[aria-label='Expiry'] button:last-child" },
+  { wait_for = "#key-models" },
+]
+
+[[shots]]
+name = "keys-new-secret-modal"
+route = "/keys/new"
+scenario = "default"
+wait_for = "#key-alias"
+clip = "viewport"
+actions = [
+  { fill = { selector = "#key-alias", value = "ci-deploy-worker" } },
+  { wait_for = "#key-team:not([disabled])" },
+  { click = "#key-team" },
+  { wait_for = "#key-team-option-0" },
+  { click = "#key-team-option-0" },
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = "dialog.modal.secret[open]" },
+]
+
+[[shots]]
+name = "keys-detail-not-found"
+route = "/keys/unknown-key"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "keys-detail-disable-modal"
+route = "/keys/vk-3f9a8c21e0d4b7a1"
+scenario = "default"
+wait_for = ".panel-grid"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "keys-detail-rotate-modal"
+route = "/keys/vk-3f9a8c21e0d4b7a1"
+scenario = "default"
+wait_for = ".panel-grid"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".panel-grid button.button" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "keys-detail-rotate-secret-modal"
+route = "/keys/vk-3f9a8c21e0d4b7a1"
+scenario = "default"
+wait_for = ".panel-grid"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".panel-grid button.button" },
+  { wait_for = "dialog.modal[open] button.primary" },
+  { click = "dialog.modal[open] button.primary" },
+  { wait_for = "dialog.modal.secret[open]" },
+]
+
+[[shots]]
+name = "keys-detail-revoked"
+route = "/keys/vk-revoked-001"
+scenario = "default"
+wait_for = ".panel-grid"
+viewports = ["desktop"]
+
+[[shots]]
+name = "teams-new-validation"
+route = "/teams/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "teams-detail-not-found"
+route = "/teams/unknown-team"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "teams-detail-archive-modal"
+route = "/teams/engineering"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "teams-detail-remove-member-modal"
+route = "/teams/engineering"
+scenario = "default"
+wait_for = "table.data-table tbody tr"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = "table.data-table tbody tr:first-child button.icon-button" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "users-new-validation"
+route = "/users/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "users-detail-not-found"
+route = "/users/unknown-user"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "users-detail-disable-modal"
+route = "/users/ada"
+scenario = "default"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "budgets-new-validation"
+route = "/budgets/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "budgets-detail-not-found"
+route = "/budgets/unknown-budget"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "budgets-detail-archive-modal"
+route = "/budgets/engineering-monthly"
+scenario = "default"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+[[shots]]
+name = "budgets-detail-test-charge-allowed"
+route = "/budgets/engineering-monthly"
+scenario = "default"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "#charge-key:not([disabled])" },
+  { click = "#charge-key" },
+  { wait_for = "#charge-key-option-0" },
+  { click = "#charge-key-option-0" },
+  { click = "dialog.drawer[open] button.primary" },
+  { wait_for = "dialog.drawer[open] .preview-result" },
+]
+
+[[shots]]
+name = "budgets-detail-test-charge-refused"
+route = "/budgets/engineering-monthly"
+scenario = "budget-refused"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "#charge-key:not([disabled])" },
+  { click = "#charge-key" },
+  { wait_for = "#charge-key-option-0" },
+  { click = "#charge-key-option-0" },
+  { click = "dialog.drawer[open] button.primary" },
+  { wait_for = "dialog.drawer[open] .preview-result" },
+]
+
+[[shots]]
+name = "budgets-detail-test-charge-validation"
+route = "/budgets/engineering-monthly"
+scenario = "default"
+wait_for = ".facts-row"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions button.wide-only:nth-child(1)" },
+  { wait_for = "dialog.drawer[open] button.primary" },
+  { click = "dialog.drawer[open] button.primary" },
+  { wait_for = "dialog.drawer[open] .field-error" },
+]
+
+[[shots]]
+name = "policies-new-validation"
+route = "/policies/new"
+scenario = "default"
+wait_for = "form.form-page"
+viewports = ["desktop"]
+actions = [
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "policies-detail-not-found"
+route = "/policies/unknown-team"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+clip = "viewport"
+allow_errors = true
+
+[[shots]]
+name = "policies-detail-delete-modal"
+route = "/policies/engineering"
+scenario = "default"
+wait_for = ".settings-list"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { click = ".page-actions [aria-label='More actions']" },
+  { click = ".menu [role='menuitem'].danger" },
+  { wait_for = "dialog.modal[open]" },
+]
+
+# --- Full Coverage: Settings, OIDC, Reference & Unsaved Leave Guard ---
+
+[[shots]]
+name = "settings-validation"
+route = "/settings"
+scenario = "default"
+wait_for = "#settings-requests"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "#settings-requests", value = "0" } },
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "settings-leave-guard"
+route = "/settings"
+scenario = "default"
+wait_for = "#settings-requests"
+viewports = ["desktop"]
+clip = "viewport"
+actions = [
+  { fill = { selector = "#settings-requests", value = "45" } },
+  { click = "aside.rail a[href='/usage']" },
+  { wait_for = "dialog.modal[open][role='alertdialog']" },
+]
+
+[[shots]]
+name = "oidc-error"
+route = "/oidc"
+scenario = "error"
+wait_for = ".error-state"
+viewports = ["desktop"]
+allow_errors = true
+
+[[shots]]
+name = "oidc-empty"
+route = "/oidc"
+scenario = "empty"
+wait_for = ".oidc-layout"
+viewports = ["desktop"]
+
+[[shots]]
+name = "oidc-mapping-preview-no-match"
+route = "/oidc"
+scenario = "default"
+wait_for = "#preview-groups"
+viewports = ["desktop"]
+actions = [
+  { fill = { selector = "#preview-groups", value = "unknown-group" } },
+  { click = ".preview-form button[type='submit']" },
+  { wait_for = ".preview-result" },
+]
+
+[[shots]]
+name = "oidc-validation"
+route = "/oidc"
+scenario = "default"
+wait_for = ".mapping-table"
+viewports = ["desktop"]
+actions = [
+  { click = ".form-section:last-of-type button.button" },
+  { click = "form.form-page button[type='submit']" },
+  { wait_for = ".form-footer-note" },
+]
+
+[[shots]]
+name = "reference-empty"
+route = "/reference?q=zzzznotfound"
+scenario = "default"
+wait_for = ".empty-state"
+viewports = ["desktop"]
+
+[[shots]]
+name = "reference-disclosures"
+route = "/reference"
+scenario = "default"
+wait_for = "details.reference-notes"
+viewports = ["desktop"]
+actions = [
+  { click = "details.reference-notes:nth-of-type(1) summary" },
+  { click = "details.reference-notes:nth-of-type(2) summary" },
+  { wait_for = "details.reference-notes[open]" },
+]

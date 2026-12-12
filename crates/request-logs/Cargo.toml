@@ -1,0 +1,32 @@
+[package]
+name = "bochi-ai-request-logs"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+base64.workspace = true
+uuid.workspace = true
+bochi-ai-capture-text.workspace = true
+bochi-ai-orm.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-wire-request-captures.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-policy.workspace = true
+chrono.workspace = true
+flate2.workspace = true
+regex.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+validator.workspace = true
+
+[dev-dependencies]
+bochi-ai-migrations.workspace = true
+sea-orm-migration.workspace = true
+tempfile.workspace = true

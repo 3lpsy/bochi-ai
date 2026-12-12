@@ -1,0 +1,7 @@
+/dist/
+/dist-preview/
+/design/.renders/
+/target/
+/data/
+*.sqlite*
+/config.toml

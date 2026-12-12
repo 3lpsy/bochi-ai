@@ -1,0 +1,12 @@
+[package]
+name = "bochi-ai-webui-request-outcome"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-kit-core.workspace = true
+dioxus.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,55 @@
+[package]
+name = "bochi-ai-gateway"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-guards.workspace = true
+bochi-ai-extractors.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-policy.workspace = true
+bochi-ai-queries.workspace = true
+bochi-ai-wire-meta.workspace = true
+axum = { workspace = true, features = ["ws", "multipart"] }
+serde.workspace = true
+serde_json.workspace = true
+bochi-ai-record-store.workspace = true
+chrono.workspace = true
+reqwest = { workspace = true, features = ["stream", "json", "multipart", "rustls-tls"] }
+uuid.workspace = true
+futures-util = { workspace = true, features = ["sink"] }
+bytes.workspace = true
+tokio.workspace = true
+async-stream.workspace = true
+thiserror.workspace = true
+url.workspace = true
+bochi-ai-access.workspace = true
+bochi-ai-subscriptions.workspace = true
+bochi-ai-route-catalog.workspace = true
+tracing.workspace = true
+bochi-ai-adapters.workspace = true
+bochi-ai-trace-context.workspace = true
+multer.workspace = true
+tokio-tungstenite.workspace = true
+rustls.workspace = true
+rustls-pemfile.workspace = true
+webpki-roots.workspace = true
+bochi-ai-request-logs.workspace = true
+aho-corasick.workspace = true
+tempfile.workspace = true
+chacha20poly1305.workspace = true
+getrandom.workspace = true
+bochi-ai-capture-text.workspace = true
+tokio-util = { workspace = true, features = ["rt"] }
+bochi-ai-accounting.workspace = true
+bochi-ai-continuations.workspace = true
+
+[dev-dependencies]
+bochi-ai-telemetry.workspace = true
+opentelemetry.workspace = true
+opentelemetry_sdk.workspace = true
+tower.workspace = true

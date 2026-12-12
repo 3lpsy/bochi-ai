@@ -1,0 +1,27 @@
+[package]
+name = "bochi-ai-webui-view-playground"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-provider-playground.workspace = true
+bochi-ai-webui-client-records.workspace = true
+bochi-ai-webui-client.workspace = true
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+bochi-ai-webui-lookup-retry.workspace = true
+bochi-ai-webui-kit-overlay.workspace = true
+bochi-ai-webui-markdown.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-webui-client-usage.workspace = true
+bochi-ai-wire-usage.workspace = true
+gloo-timers.workspace = true
+bochi-ai-wire-keys.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+serde_json.workspace = true
+web-sys = { workspace = true, features = ["Window", "Location"] }
+
+[lints]
+workspace = true

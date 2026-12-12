@@ -1,0 +1,186 @@
+[workspace]
+resolver = "3"
+members = ["routes", "routes/catalog", "crates/*", "webui/*"]
+default-members = ["routes", "routes/catalog", "crates/*"]
+
+[workspace.package]
+version = "0.5.0"
+edition = "2024"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[profile.release]
+lto = "thin"
+strip = "symbols"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "s"
+panic = "abort"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+# Fast incremental wasm build for local previews and screenshot captures.
+[profile.wasm-preview]
+inherits = "dev"
+opt-level = 1
+debug = false
+debug-assertions = false
+incremental = true
+
+[workspace.dependencies]
+bochi-ai-handlers-captures = { path = "crates/handlers-captures" }
+bochi-ai-capture-text = { path = "crates/capture-text" }
+aho-corasick = "1"
+tokio-util = "0.7"
+gloo-timers = { version = "0.3", features = ["futures"] }
+bochi-ai-admin-audit = { path = "crates/admin-audit" }
+bochi-ai-wire-audit = { path = "crates/wire-audit" }
+anyhow = "1"
+async-stream = "0.3"
+axum = { version = "0.8", features = ["macros"] }
+axum-server = { version = "0.8", default-features = false }
+base64 = "0.22"
+bytes = "1"
+chacha20poly1305 = "0.10"
+chrono = { version = "0.4", default-features = false, features = ["serde","std","clock"] }
+clap = { version = "4", features = ["derive"] }
+dioxus = { version = "0.7", default-features = false, features = ["lib"] }
+futures-util = "0.3"
+getrandom = "0.3"
+hex = "0.4"
+libc = "0.2"
+http = "1"
+http-body = "1"
+rand = "0.9"
+reqwest = { version = "0.12", default-features = false }
+rustls = { version = "0.23", default-features = false, features = ["std","tls12","ring"] }
+sea-orm = { version = "2.0.4", default-features = false, features = ["macros","with-json","sqlx-sqlite","runtime-tokio-rustls"] }
+sea-orm-migration = { version = "2.0.4", default-features = false, features = ["sqlx-sqlite","runtime-tokio-rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+serde_urlencoded = "0.7"
+sha2 = "0.10"
+subtle = "2"
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread","macros","time","fs","net","sync","io-util","signal"] }
+tokio-tungstenite = { version = "0.29", features = ["rustls-tls-webpki-roots"] }
+toml = "0.8"
+tower = { version = "0.5", features = ["util"] }
+tower-http = "0.6"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+url = "2"
+opentelemetry = { version = "=0.33.1", default-features = false, features = ["trace"] }
+opentelemetry_sdk = { version = "=0.33.1", default-features = false, features = ["trace"] }
+opentelemetry-proto = { version = "=0.33.1", default-features = false, features = ["gen-tonic-messages", "trace"] }
+prost = "0.14"
+pulldown-cmark = { version = "0.13", default-features = false }
+uuid = { version = "1", features = ["v4","serde"] }
+validator = { version = "0.20", features = ["derive"] }
+wasm-bindgen = "=0.2.125"
+wasm-bindgen-futures = "0.4"
+web-sys = "0.3"
+bochi-ai-wire-models = { path = "crates/wire-models" }
+bochi-ai-wire-policy = { path = "crates/wire-policy" }
+bochi-ai-wire-providers = { path = "crates/wire-providers" }
+bochi-ai-wire-subscriptions = { path = "crates/wire-subscriptions" }
+bochi-ai-wire-pools = { path = "crates/wire-pools" }
+bochi-ai-wire-meta = { path = "crates/wire-meta" }
+bochi-ai-apiclient = { path = "crates/apiclient" }
+bochi-ai-ui-fixtures = { path = "crates/ui-fixtures" }
+bochi-ai-orm = { path = "crates/orm" }
+bochi-ai-migrations = { path = "crates/migrations" }
+bochi-ai-record-store = { path = "crates/record-store" }
+bochi-ai-config = { path = "crates/config" }
+bochi-ai-gateway = { path = "crates/gateway" }
+bochi-ai-router = { path = "crates/router" }
+bochi-ai-server = { path = "crates/server" }
+bochi-ai-handlers-subscriptions = { path = "crates/handlers-subscriptions" }
+bochi-ai-subscriptions = { path = "crates/subscriptions" }
+bochi-ai-provider-catalog = { path = "crates/provider-catalog" }
+bochi-ai-model-presets = { path = "crates/model-presets" }
+bochi-ai-subscription-balancing = { path = "crates/subscription-balancing" }
+bochi-ai-access = { path = "crates/access" }
+bochi-ai-oidc = { path = "crates/oidc" }
+bochi-ai-accounting = { path = "crates/accounting" }
+bochi-ai-telemetry = { path = "crates/telemetry" }
+bochi-ai-webui-app = { path = "webui/app" }
+bochi-ai-webui-routes = { path = "webui/routes" }
+bochi-ai-webui-page-app = { path = "webui/page-app" }
+bochi-ai-webui-page-signin = { path = "webui/page-signin" }
+bochi-ai-webui-client = { path = "webui/client" }
+bochi-ai-webui-provider-api = { path = "webui/provider-api" }
+bochi-ai-webui-kit-core = { path = "webui/kit-core" }
+bochi-ai-webui-kit-chart = { path = "webui/kit-chart" }
+bochi-ai-webui-kit-form = { path = "webui/kit-form" }
+bochi-ai-webui-kit-overlay = { path = "webui/kit-overlay" }
+bochi-ai-webui-kit-table = { path = "webui/kit-table" }
+bochi-ai-webui-paths = { path = "webui/paths" }
+bochi-ai-webui-view-keys = { path = "webui/view-keys" }
+bochi-ai-webui-view-budgets = { path = "webui/view-budgets" }
+bochi-ai-webui-view-quotas = { path = "webui/view-quotas" }
+bochi-ai-webui-view-teams = { path = "webui/view-teams" }
+bochi-ai-webui-view-users = { path = "webui/view-users" }
+bochi-ai-webui-view-gateway = { path = "webui/view-gateway" }
+bochi-ai-webui-view-models = { path = "webui/view-models" }
+bochi-ai-webui-view-providers = { path = "webui/view-providers" }
+bochi-ai-webui-view-pools = { path = "webui/view-pools" }
+bochi-ai-webui-view-policies = { path = "webui/view-policies" }
+bochi-ai-webui-view-subscriptions = { path = "webui/view-subscriptions" }
+bochi-ai-webui-view-overview = { path = "webui/view-overview" }
+bochi-ai-webui-view-observability = { path = "webui/view-observability" }
+bochi-ai-webui-provider-playground = { path = "webui/provider-playground" }
+bochi-ai-webui-view-playground = { path = "webui/view-playground" }
+bochi-ai-webui-view-reference = { path = "webui/view-reference" }
+bochi-ai-webui-view-oidc = { path = "webui/view-oidc" }
+bochi-ai-route-catalog = { path = "routes/catalog" }
+bochi-ai-adapters = {path="crates/adapters"}
+bochi-ai-antigravity = {path="crates/antigravity"}
+multer = "3"
+bochi-ai-rum-config = {path="crates/rum-config"}
+thirtyfour = {version="0.37",default-features=false,features=["reqwest"]}
+rustls-pemfile = "2"
+webpki-roots = "1"
+rcgen = "0.13"
+js-sys = "0.3"
+bochi-ai-webui-rum = {path="webui/rum"}
+bochi-ai-e2e = {path="crates/e2e"}
+bochi-ai-continuations = {path="crates/continuations"}
+bochi-ai-logging = { path = "crates/logging" }
+bochi-ai-trace-context = { path = "crates/trace-context" }
+bochi-ai-wire-usage = { path = "crates/wire-usage" }
+bochi-ai-wire-session = { path = "crates/wire-session" }
+bochi-ai-webui-account-state = { path = "webui/account-state" }
+bochi-ai-webui-format = { path = "webui/format" }
+bochi-ai-webui-client-usage = { path = "webui/client-usage" }
+bochi-ai-webui-client-session = { path = "webui/client-session" }
+bochi-ai-routes = { path = "routes" }
+bochi-ai-queries = {path="crates/queries"}
+bochi-ai-guards = { path = "crates/guards" }
+bochi-ai-extractors = { path = "crates/extractors" }
+bochi-ai-webui-client-records = { path = "webui/client-records" }
+bochi-ai-webui-client-playground = { path = "webui/client-playground" }
+bochi-ai-webui-limits-help = { path = "webui/limits-help" }
+bochi-ai-webui-lookup-retry = { path = "webui/lookup-retry" }
+bochi-ai-webui-day-usage = { path = "webui/day-usage" }
+bochi-ai-webui-request-outcome = { path = "webui/request-outcome" }
+bochi-ai-webui-markdown = { path = "webui/markdown" }
+bochi-ai-handlers-directory = { path = "crates/handlers-directory" }
+bochi-ai-handlers-keys = { path = "crates/handlers-keys" }
+bochi-ai-handlers-inference = { path = "crates/handlers-inference" }
+bochi-ai-handlers-shared = { path = "crates/handlers-shared" }
+bochi-ai-handlers-reports = { path = "crates/handlers-reports" }
+bochi-ai-handlers-deployments = { path = "crates/handlers-deployments" }
+bochi-ai-handlers-records = { path = "crates/handlers-records" }
+bochi-ai-handlers-identity = { path = "crates/handlers-identity" }
+bochi-ai-wire-keys = { path = "crates/wire-keys" }
+bochi-ai-wire-rum = { path = "crates/wire-rum" }
+bochi-ai-wire-directory = { path = "crates/wire-directory" }
+bochi-ai-wire-request-captures = { path = "crates/wire-request-captures" }
+bochi-ai-request-logs = { path = "crates/request-logs" }
+flate2 = "1"
+regex = "1"

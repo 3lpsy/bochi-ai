@@ -1,0 +1,19 @@
+[package]
+name = "bochi-ai-handlers-deployments"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+bochi-ai-handlers-records.workspace = true
+bochi-ai-handlers-shared.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-model-presets.workspace = true
+bochi-ai-wire-meta.workspace = true
+serde_json.workspace = true
+sea-orm.workspace = true

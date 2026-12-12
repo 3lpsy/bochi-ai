@@ -1,0 +1,16 @@
+[package]
+name = "bochi-ai-webui-view-reference"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-paths.workspace = true
+bochi-ai-route-catalog.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-overlay.workspace = true
+bochi-ai-webui-kit-table.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+
+[lints]
+workspace = true

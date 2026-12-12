@@ -1,0 +1,28 @@
+[package]
+name = "bochi-ai-handlers-records"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-request-logs.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+bochi-ai-wire-pools.workspace = true
+axum.workspace = true
+bochi-ai-handlers-shared.workspace = true
+bochi-ai-queries.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-subscriptions.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-providers.workspace = true
+bochi-ai-wire-policy.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+validator.workspace = true

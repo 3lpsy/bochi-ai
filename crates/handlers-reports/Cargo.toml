@@ -1,0 +1,20 @@
+[package]
+name = "bochi-ai-handlers-reports"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-audit.workspace = true
+bochi-ai-access.workspace = true
+axum.workspace = true
+bochi-ai-handlers-shared.workspace = true
+bochi-ai-queries.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-usage.workspace = true
+chrono.workspace = true
+serde.workspace = true

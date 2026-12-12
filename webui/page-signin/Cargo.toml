@@ -1,0 +1,17 @@
+[package]
+name = "bochi-ai-webui-page-signin"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-client.workspace = true
+bochi-ai-webui-client-session.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-wire-session.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+web-sys = { workspace = true, features = ["Window", "Location"] }
+
+[lints]
+workspace = true

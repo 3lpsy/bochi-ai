@@ -1,0 +1,35 @@
+[package]
+name = "bochi-ai-router"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-routes.workspace = true
+bochi-ai-wire-session.workspace = true
+axum.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-gateway.workspace = true
+tower-http = { workspace = true, features = ["fs", "set-header"] }
+bochi-ai-access.workspace = true
+tower.workspace = true
+bochi-ai-rum-config.workspace = true
+bochi-ai-trace-context.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tempfile.workspace = true
+rcgen.workspace = true
+axum-server = {workspace=true,features=["tls-rustls-no-provider"]}
+rustls.workspace = true
+tokio.workspace = true
+bochi-ai-route-catalog.workspace = true
+bochi-ai-telemetry.workspace = true
+opentelemetry.workspace = true
+opentelemetry_sdk.workspace = true
+tower.workspace = true
+tracing-subscriber.workspace = true

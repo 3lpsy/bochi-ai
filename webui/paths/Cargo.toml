@@ -1,0 +1,12 @@
+[package]
+name = "bochi-ai-webui-paths"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-session.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

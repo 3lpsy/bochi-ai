@@ -1,0 +1,16 @@
+[package]
+name = "bochi-ai-wire-policy"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-meta.workspace = true
+serde.workspace = true
+validator.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

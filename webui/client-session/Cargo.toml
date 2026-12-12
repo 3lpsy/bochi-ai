@@ -1,0 +1,13 @@
+[package]
+name = "bochi-ai-webui-client-session"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-rum.workspace = true
+bochi-ai-webui-client.workspace = true
+bochi-ai-wire-session.workspace = true

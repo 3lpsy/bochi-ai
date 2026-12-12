@@ -1,0 +1,20 @@
+[package]
+name = "bochi-ai-adapters"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+async-stream.workspace = true
+bochi-ai-antigravity.workspace = true
+bytes.workspace = true
+chrono.workspace = true
+futures-util.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+tokio.workspace = true

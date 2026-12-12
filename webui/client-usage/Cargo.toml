@@ -1,0 +1,16 @@
+[package]
+name = "bochi-ai-webui-client-usage"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-audit.workspace = true
+bochi-ai-wire-request-captures.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-webui-client.workspace = true
+bochi-ai-wire-usage.workspace = true
+chrono.workspace = true

@@ -1,0 +1,19 @@
+[package]
+name = "bochi-ai-handlers-subscriptions"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-subscriptions.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-pools.workspace = true
+bochi-ai-wire-providers.workspace = true
+bochi-ai-provider-catalog.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+validator.workspace = true

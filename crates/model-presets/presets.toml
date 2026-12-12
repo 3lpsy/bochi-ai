@@ -1,0 +1,335 @@
+# Model presets for the Add Model form. Prices are µUSD per million tokens (USD x 1,000,000).
+# Every entry cites the vendor's public page. Leave a model out rather than guess a figure.
+# `routes` names provider catalog entries, best first; a subscription entry means its pool.
+# Left out until the vendor publishes the missing figure: Kimi K3.1 Pro (prices), OpenAI
+# gpt-6.1-terra (capabilities). gpt-5.3-codex is deprecated for ChatGPT sign-in.
+
+# Anthropic: 1M context and 128K output per the models overview
+# (https://platform.claude.com/docs/en/models/overview). A subscription pool covers the price.
+
+[[preset]]
+id = "claude-fable-5-2"
+name = "Claude Fable 5.2"
+vendor = "Anthropic"
+upstream_model = "claude-fable-5-2"
+provider_kinds = ["claude", "compatible"]
+routes = ["claude", "anthropic-api"]
+max_input_tokens = 1000000
+max_output_tokens = 128000
+timeout_seconds = 3600
+input_micros_per_million = 8000000
+output_micros_per_million = 40000000
+cached_input_micros_per_million = 200000
+capabilities = ["vision", "tools", "reasoning"]
+source = "Anthropic models overview and pricing"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+verified_at = "2026-12-05"
+note = "Hard tasks can run many minutes, so the timeout is the maximum."
+
+[[preset]]
+id = "claude-opus-5-5"
+name = "Claude Opus 5.5"
+vendor = "Anthropic"
+upstream_model = "claude-opus-5-5"
+provider_kinds = ["claude", "compatible"]
+routes = ["claude", "anthropic-api"]
+max_input_tokens = 1000000
+max_output_tokens = 128000
+timeout_seconds = 1800
+input_micros_per_million = 4000000
+output_micros_per_million = 20000000
+cached_input_micros_per_million = 200000
+capabilities = ["vision", "tools", "reasoning"]
+source = "Anthropic models overview and pricing"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+verified_at = "2026-12-05"
+
+[[preset]]
+id = "claude-sonnet-5-5"
+name = "Claude Sonnet 5.5"
+vendor = "Anthropic"
+upstream_model = "claude-sonnet-5-5"
+provider_kinds = ["claude", "compatible"]
+routes = ["claude", "anthropic-api"]
+max_input_tokens = 1000000
+max_output_tokens = 128000
+timeout_seconds = 900
+input_micros_per_million = 2000000
+output_micros_per_million = 10000000
+cached_input_micros_per_million = 100000
+capabilities = ["vision", "tools", "reasoning"]
+source = "Anthropic models overview and pricing"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+verified_at = "2026-12-05"
+
+[[preset]]
+id = "claude-haiku-5-5"
+name = "Claude Haiku 5.5"
+vendor = "Anthropic"
+upstream_model = "claude-haiku-5-5"
+provider_kinds = ["claude", "compatible"]
+routes = ["claude", "anthropic-api"]
+max_input_tokens = 1000000
+max_output_tokens = 128000
+timeout_seconds = 300
+input_micros_per_million = 100000
+output_micros_per_million = 500000
+cached_input_micros_per_million = 10000
+long_context = { threshold_tokens = 100000, input_micros_per_million = 500000, output_micros_per_million = 2500000, cached_input_micros_per_million = 50000 }
+capabilities = ["vision", "tools", "reasoning"]
+source = "Anthropic models overview and pricing"
+source_url = "https://platform.claude.com/docs/en/about-claude/pricing"
+verified_at = "2026-12-05"
+note = "Prompts over 100K tokens, cache reads and writes included, bill at the long-context band."
+
+
+# OpenAI: 922K input and 128K output on each model's page; prices from the pricing page
+# (https://developers.openai.com/api/docs/pricing), standard tier; prompts over 272K tokens bill at
+# the long-context band.
+
+[[preset]]
+id = "gpt-6.2-astra"
+name = "GPT-6.2 Astra"
+vendor = "OpenAI"
+upstream_model = "gpt-6.2-astra"
+provider_kinds = ["codex", "compatible"]
+routes = ["codex", "openai-api"]
+max_input_tokens = 922000
+max_output_tokens = 128000
+timeout_seconds = 1800
+input_micros_per_million = 8000000
+output_micros_per_million = 40000000
+cached_input_micros_per_million = 400000
+long_context = { threshold_tokens = 272000, input_micros_per_million = 16000000, output_micros_per_million = 60000000, cached_input_micros_per_million = 800000 }
+capabilities = ["vision", "tools", "reasoning"]
+source = "OpenAI model page"
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+verified_at = "2026-12-05"
+
+[[preset]]
+id = "gpt-6.2-sol"
+name = "GPT-6.2 Sol"
+vendor = "OpenAI"
+upstream_model = "gpt-6.2-sol"
+provider_kinds = ["codex", "compatible"]
+routes = ["codex", "openai-api"]
+max_input_tokens = 922000
+max_output_tokens = 128000
+timeout_seconds = 900
+input_micros_per_million = 2000000
+output_micros_per_million = 10000000
+cached_input_micros_per_million = 100000
+long_context = { threshold_tokens = 272000, input_micros_per_million = 4000000, output_micros_per_million = 15000000, cached_input_micros_per_million = 200000 }
+capabilities = ["vision", "tools", "reasoning"]
+source = "OpenAI model page"
+source_url = "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+verified_at = "2026-12-05"
+
+[[preset]]
+id = "gpt-6-luna"
+name = "GPT-6 Luna"
+vendor = "OpenAI"
+upstream_model = "gpt-6-luna"
+provider_kinds = ["codex", "compatible"]
+routes = ["codex", "openai-api"]
+max_input_tokens = 922000
+max_output_tokens = 128000
+timeout_seconds = 300
+input_micros_per_million = 100000
+output_micros_per_million = 500000
+cached_input_micros_per_million = 10000
+long_context = { threshold_tokens = 272000, input_micros_per_million = 200000, output_micros_per_million = 750000, cached_input_micros_per_million = 20000 }
+capabilities = ["vision", "tools", "reasoning"]
+source = "OpenAI model page"
+source_url = "https://developers.openai.com/api/docs/models/gpt-6-luna"
+verified_at = "2026-12-05"
+note = "On Chat Completions, tool calls need reasoning effort none."
+
+
+# Open-weight families through their vendors' own APIs, at the vendors' list prices.
+
+[[preset]]
+id = "qwen4-max"
+name = "Qwen4 Max"
+vendor = "Qwen"
+upstream_model = "qwen4-max"
+provider_kinds = ["compatible"]
+routes = ["alibaba", "compatible"]
+max_input_tokens = 991808
+max_output_tokens = 131072
+timeout_seconds = 900
+input_micros_per_million = 1500000
+output_micros_per_million = 4500000
+capabilities = ["vision", "tools", "reasoning"]
+source = "Alibaba Cloud Model Studio"
+source_url = "https://www.alibabacloud.com/help/en/model-studio/qwen4-max"
+verified_at = "2026-12-05"
+note = "International (Singapore) prices. The context is 1M; thinking mode takes 983,616 input and up to 262,144 output tokens."
+
+[[preset]]
+id = "glm-5.4"
+name = "GLM-5.4"
+vendor = "Z.ai"
+upstream_model = "glm-5.4"
+provider_kinds = ["compatible"]
+routes = ["zai", "compatible"]
+max_input_tokens = 1000000
+max_output_tokens = 128000
+timeout_seconds = 900
+input_micros_per_million = 1400000
+output_micros_per_million = 4400000
+cached_input_micros_per_million = 260000
+capabilities = ["vision", "tools", "reasoning"]
+source = "Z.ai pricing"
+source_url = "https://docs.z.ai/guides/overview/pricing"
+verified_at = "2026-12-05"
+
+[[preset]]
+id = "deepseek-flash"
+name = "DeepSeek V4.1 Flash"
+vendor = "DeepSeek"
+upstream_model = "deepseek-flash"
+provider_kinds = ["compatible"]
+routes = ["deepseek", "compatible"]
+max_input_tokens = 1000000
+max_output_tokens = 384000
+timeout_seconds = 900
+input_micros_per_million = 300000
+output_micros_per_million = 1200000
+cached_input_micros_per_million = 6000
+capabilities = ["vision", "tools", "reasoning"]
+source = "DeepSeek models and pricing"
+source_url = "https://api-docs.deepseek.com/quick_start/pricing"
+verified_at = "2026-12-05"
+note = "Peak prices, the conservative choice for budgets. Off-peak hours bill half; peak is 01:00-04:00 and 06:00-10:00 UTC on weekdays, excluding Chinese public holidays."
+
+[[preset]]
+id = "deepseek-v4-pro"
+name = "DeepSeek V4 Pro"
+vendor = "DeepSeek"
+upstream_model = "deepseek-v4-pro"
+provider_kinds = ["compatible"]
+routes = ["deepseek", "compatible"]
+max_input_tokens = 1000000
+max_output_tokens = 384000
+timeout_seconds = 900
+input_micros_per_million = 1320000
+output_micros_per_million = 3960000
+cached_input_micros_per_million = 44000
+capabilities = ["tools", "reasoning"]
+source = "DeepSeek models and pricing"
+source_url = "https://api-docs.deepseek.com/quick_start/pricing"
+verified_at = "2026-12-05"
+note = "Peak prices, the conservative choice for budgets. Off-peak hours bill half; peak is 01:00-04:00 and 06:00-10:00 UTC on weekdays, excluding Chinese public holidays."
+
+
+# Local models served by llama-swap. Limits match the reference deployment, with a 900 s
+# timeout for a cold model swap. Capabilities follow each Hugging Face model card.
+
+[[preset]]
+id = "qwen3.8-27b"
+name = "Qwen 3.8 27B"
+vendor = "Qwen"
+upstream_model = "qwen3.8-27b"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 262144
+max_output_tokens = 32768
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision", "reasoning"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/Qwen/Qwen3.8-27B"
+verified_at = "2026-12-05"
+note = "Sampling: temperature 1.0, top_p 0.95, top_k 20."
+
+[[preset]]
+id = "qwen3.8-27b-nothink"
+name = "Qwen 3.8 27B, no thinking"
+vendor = "Qwen"
+upstream_model = "qwen3.8-27b-nothink"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 262144
+max_output_tokens = 32768
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/Qwen/Qwen3.8-27B"
+verified_at = "2026-12-05"
+note = "The same weights as qwen3.8-27b with reasoning off."
+
+[[preset]]
+id = "qwen3.8-flash-next"
+name = "Qwen 3.8 Flash-Next"
+vendor = "Qwen"
+upstream_model = "qwen3.8-flash-next"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 131072
+max_output_tokens = 32768
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision", "reasoning"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/Qwen/Qwen3.8-Flash-Next"
+verified_at = "2026-12-05"
+note = "Mixture of experts; experts that do not fit VRAM stream from host memory."
+
+[[preset]]
+id = "gemma-4-31b"
+name = "Gemma 4 31B"
+vendor = "Google"
+upstream_model = "gemma-4-31b"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 262144
+max_output_tokens = 16384
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision", "tools"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/google/gemma-4-31B-it"
+verified_at = "2026-12-05"
+note = "Thinking is off unless a request sets chat_template_kwargs.enable_thinking."
+
+[[preset]]
+id = "inkling-2-mini"
+name = "Inkling 2 Mini"
+vendor = "Thinking Machines"
+upstream_model = "inkling-2-mini"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 200000
+max_output_tokens = 32768
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision", "reasoning"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+verified_at = "2026-12-05"
+note = "Limits are this deployment's caps; the model card allows a 1M context. Minimum effort still reasons a little."
+
+[[preset]]
+id = "gemma-4-12b"
+name = "Gemma 4 12B"
+vendor = "Google"
+upstream_model = "gemma-4-12b"
+provider_kinds = ["compatible"]
+routes = ["llama-swap"]
+max_input_tokens = 32768
+max_output_tokens = 8192
+timeout_seconds = 900
+input_micros_per_million = 0
+output_micros_per_million = 0
+capabilities = ["vision", "tools"]
+source = "Local model (llama-swap)"
+source_url = "https://huggingface.co/google/gemma-4-12B-it"
+verified_at = "2026-12-05"
+note = "Limits are this deployment's caps; the model card allows a 256K context."

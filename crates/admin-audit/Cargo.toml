@@ -1,0 +1,15 @@
+[package]
+name = "bochi-ai-admin-audit"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-orm.workspace = true
+chrono.workspace = true
+sea-orm.workspace = true
+tokio.workspace = true
+uuid.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "bochi-ai-wire-request-captures"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-meta.workspace = true
+chrono.workspace = true
+serde.workspace = true

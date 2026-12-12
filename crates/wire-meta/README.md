@@ -1,0 +1,7 @@
+# bochi-ai-wire-meta
+
+The server and Dioxus client share record envelopes, error responses and pagination. A create sends `RecordStoreData<T> { id, data }`. A replacement sends `RecordUpdateData<T> { version, data }`. Reads return `RecordData<T>` with the ID, incarnation and assigned version. Nested configuration types implement `RecordFields`. Their enclosing read record implements `ResponsableData`. Store and update bodies validate their nested fields. The generic record browser reads heterogeneous collections as JSON.
+
+[RequestableData and RequestableParams](src/request.rs) apply to owned Serde types. They put a body or URL parameters into a borrowed `RequestData` for the [HTTP client](../../webui/client/src/http.rs). It sends the body's existing JSON format over HTTP. [ResponsableData](src/response.rs) is an explicit opt-in for returned values. A list of response items can be decoded as a response. Credential imports and OIDC secret updates implement only the request-side traits.
+
+`RecordListParams` accepts the management API's limit, offset and optional literal search term. `NumberedPageParams` accepts LiteLLM's one-based page and page size. Both report validation errors against the offending field. `is_valid_id` accepts resource IDs including the colon in a qualified target. Provider, pool and account fields use `validate_catalog_id`, which reserves that separator. `validate_label` checks the 128-byte display limit and control characters. Domain policies and settings live in [wire-policy](../wire-policy).

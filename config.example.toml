@@ -1,0 +1,47 @@
+listen = "127.0.0.1:8443"
+public_origin = "https://localhost:8443"
+database = "data/gateway.sqlite"
+master_key_file = "data/storage.key"
+bootstrap_token_file = "data/bootstrap.token"
+tls_certificate = "data/server.crt"
+tls_private_key = "data/server.key"
+web_root = "dist"
+
+# Set this for HTTPS or WSS upstreams using a private certificate authority.
+# upstream_ca_file = "data/upstream-ca.pem"
+
+# Dedicated provider ID for administrator-only organization operations.
+# organization_provider = "organization"
+
+# Export of traces to an OTLP/HTTP collector. Off by default: nothing is sent, no thread is
+# started and headers_file is never opened. A span carries its name, timing, route template,
+# status, the actor's and the team's id, the upstream model's name and the kind of provider it
+# called; never a key, a prompt, a completion or a header. BOCHI_TRACING_ENABLED,
+# BOCHI_TRACING_ENDPOINT, BOCHI_TRACING_HEADERS_FILE, BOCHI_TRACING_SAMPLE_RATE,
+# BOCHI_TRACING_SERVICE_NAME and BOCHI_TRACING_ENVIRONMENT override these keys.
+[telemetry.tracing]
+enabled = false
+# The collector's complete traces URL: HTTPS, no credentials, no query.
+# endpoint = "https://collector.example.com/v1/traces"
+# A private JSON object of the headers each export carries, such as
+# {"Authorization": "Basic ..."}. At most 16 headers in 8192 bytes, readable by the server's
+# user only. Credentials go here, never in endpoint.
+# headers_file = "/run/secrets/bochi-otlp-headers.json"
+# The share of traces kept, from 0 to 1.
+sample_rate = 0.1
+service_name = "bochi-ai"
+environment = "production"
+
+# Warn when a request is slower to its response headers, a database statement slower, or a call
+# to a provider, model or OpenID provider slower than these milliseconds; 0 never warns.
+# BOCHI_LOG_SLOW_REQUEST_MS, BOCHI_LOG_SLOW_QUERY_MS and BOCHI_LOG_SLOW_OUTBOUND_MS override them.
+[log]
+slow_request_ms = 1000
+slow_query_ms = 200
+slow_outbound_ms = 30000
+
+[rum]
+enabled = false
+# Set the public ingestion organization and client token before enabling RUM.
+# organization = "default"
+# client_token = "browser-ingest-token"

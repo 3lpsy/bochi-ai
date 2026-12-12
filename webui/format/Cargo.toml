@@ -1,0 +1,12 @@
+[package]
+name = "bochi-ai-webui-format"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono.workspace = true
+serde_json.workspace = true

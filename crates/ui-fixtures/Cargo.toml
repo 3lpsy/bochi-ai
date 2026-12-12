@@ -1,0 +1,27 @@
+# Typed API fixtures for local web UI previews and screenshot captures.
+[package]
+name = "bochi-ai-ui-fixtures"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-audit.workspace = true
+bochi-ai-wire-directory.workspace = true
+bochi-ai-wire-keys.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-policy.workspace = true
+bochi-ai-wire-pools.workspace = true
+bochi-ai-wire-providers.workspace = true
+bochi-ai-wire-request-captures.workspace = true
+bochi-ai-wire-rum.workspace = true
+bochi-ai-wire-session.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+bochi-ai-wire-usage.workspace = true
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

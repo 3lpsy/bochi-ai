@@ -1,0 +1,8 @@
+[package]
+name = "bochi-ai-route-catalog"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true

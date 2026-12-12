@@ -1,0 +1,18 @@
+[package]
+name = "bochi-ai-trace-context"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+http.workspace = true
+opentelemetry.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+opentelemetry_sdk.workspace = true
+tokio.workspace = true
+tracing-subscriber.workspace = true

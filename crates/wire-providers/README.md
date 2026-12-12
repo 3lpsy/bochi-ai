@@ -1,0 +1,7 @@
+# Provider contracts
+
+`ProviderStoreData` creates a provider identified by its operator-chosen ID. [`ProviderUpdateData`](src/provider_update.rs) replaces the configuration at an expected version. `ProviderData` is the returned record. The [returned record and create body](src/provider.rs) share [ProviderConfigData](src/provider_config.rs), the configurable provider kind, endpoint, auth mode and OAuth settings. The [console editor](../../webui/client-records/src/providers.rs) uses the operation's type.
+
+[Endpoint validation](src/validation.rs) checks HTTPS, rejects embedded credentials and pins Codex, Claude and Antigravity to their canonical service origins. The subscription service repeats the endpoint check before binding provider credentials. `ProviderCredentialUpdateData` accepts an API key. Its response, `ProviderCredentialUpdateResultData`, confirms the credential was configured. The connection test returns `ProviderConnectionTestData` after a successful upstream check.
+
+`GET /api/admin/providers/{id}/credential` reads the presence and opaque generation of the provider token. A missing provider returns 404. PUT takes the observed `generation` and write-only `token`. DELETE takes `?generation=`. The gateway returns 409 when another operation changed the slot or its owner. An existing provider with no usable token still returns a generation for enrollment. [Credential contracts](src/credential.rs)

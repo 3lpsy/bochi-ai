@@ -1,0 +1,33 @@
+[package]
+name = "bochi-ai-webui-view-models"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-account-state.workspace = true
+bochi-ai-webui-client.workspace = true
+bochi-ai-webui-client-playground.workspace = true
+bochi-ai-webui-client-records.workspace = true
+bochi-ai-webui-day-usage.workspace = true
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+bochi-ai-webui-kit-overlay.workspace = true
+bochi-ai-webui-kit-table.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-webui-view-pools.workspace = true
+bochi-ai-webui-view-providers.workspace = true
+bochi-ai-wire-keys.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-policy.workspace = true
+bochi-ai-wire-pools.workspace = true
+bochi-ai-wire-providers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+bochi-ai-webui-lookup-retry.workspace = true
+
+[lints]
+workspace = true

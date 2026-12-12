@@ -1,0 +1,11 @@
+[package]
+name = "bochi-ai-guards"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-session.workspace = true

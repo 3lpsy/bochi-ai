@@ -1,0 +1,17 @@
+# Provides the shared browser API client over bochi-ai-apiclient::HttpTransport.
+[package]
+name = "bochi-ai-webui-provider-api"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-apiclient.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-webui-rum.workspace = true
+dioxus.workspace = true
+serde_json.workspace = true
+web-sys = { workspace = true, features = ["Location", "Window"] }
+
+[lints]
+workspace = true

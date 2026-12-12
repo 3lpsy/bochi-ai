@@ -1,0 +1,18 @@
+[package]
+name = "bochi-ai-webui-view-gateway"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-client.workspace = true
+bochi-ai-webui-client-records.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-policy.workspace = true
+dioxus.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

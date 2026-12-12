@@ -1,0 +1,15 @@
+[package]
+name = "bochi-ai-webui-kit-overlay"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+dioxus.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Element", "HtmlDialogElement"] }
+
+[lints]
+workspace = true

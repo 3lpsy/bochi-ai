@@ -1,0 +1,19 @@
+[package]
+name = "bochi-ai-extractors"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-admin-audit.workspace = true
+bochi-ai-route-catalog.workspace = true
+tracing.workspace = true
+axum.workspace = true
+bochi-ai-access.workspace = true
+bochi-ai-guards.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-session.workspace = true
+serde_json.workspace = true

@@ -1,0 +1,15 @@
+[package]
+name = "bochi-ai-wire-subscriptions"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-providers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+validator.workspace = true
+
+[lints]
+workspace = true

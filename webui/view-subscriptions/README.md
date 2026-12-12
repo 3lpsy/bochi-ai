@@ -1,0 +1,10 @@
+# view-subscriptions
+
+[Routes](../routes) mounts `Subscriptions` at `/subscriptions`. The cross-account quota overview is [view-quotas](../view-quotas) at `/quotas`.
+
+- **List**: a card per account with its provider, plan and email, a credential badge ("Connected", "Expires in 6d", "Sign-in required"), a routing badge (Eligible, Cooling down, Quota spent, Paused) and a bar per quota window with a reset countdown. Each card's menu signs the account in again, pauses or resumes routing, checks quota or deletes it. An account in no pool offers "Finish setup", which opens Connect at "Add to pool" for it.
+- **Connect** (`/subscriptions/new`): pick a subscription tile from the provider catalog, open the provider's sign-in, paste back the callback URL (the localhost address the browser ends on) while the page polls the sign-in every 3 s, confirm the plan when sign-in did not reveal it, add the account to a pool of the same provider and plan (a matching pool is the primary action), then add its models at the presets' prices. A model on another plan's pool gets a plan-suffixed copy; a listed model no preset describes gets its limits in a drawer. The URL records the sign-in or callback step. OAuth handoff data stays in page memory, so reloading an unfinished sign-in offers a fresh start. Sign-in creates the account. From then on the step is kept in the query string (`account`, `pool`, `step`), so a reload resumes it; `?pool=<id>` alone opens "Add models" for a pool. The values are checked as IDs and against the records, and a link that cannot be used says why.
+- **Detail**: the same badges, facts, quota bars, the last 24 hours of traffic ([day-usage](../day-usage)) and the credential actions: sign in again, refresh, import a CLI credential file and delete. Signing in again shows a plan change and the pools it moved.
+- **Edit**: name, plan and whether pools route to the account.
+
+Quota bars and their labels (`seven_day_opus` reads "Weekly · Opus") come from [view-quotas](../view-quotas). [paste](src/paste.rs) holds the paste step's copy and reads the pasted callback URL for the wizard and re-authentication.

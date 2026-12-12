@@ -1,0 +1,12 @@
+[package]
+name = "bochi-ai-wire-rum"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-meta.workspace = true
+serde.workspace = true

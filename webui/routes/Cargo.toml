@@ -1,0 +1,31 @@
+[package]
+name = "bochi-ai-webui-routes"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-page-app.workspace = true
+bochi-ai-webui-page-signin.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-webui-view-budgets.workspace = true
+bochi-ai-webui-view-gateway.workspace = true
+bochi-ai-webui-view-policies.workspace = true
+bochi-ai-webui-view-keys.workspace = true
+bochi-ai-webui-view-models.workspace = true
+bochi-ai-webui-view-providers.workspace = true
+bochi-ai-webui-view-observability.workspace = true
+bochi-ai-webui-view-oidc.workspace = true
+bochi-ai-webui-view-overview.workspace = true
+bochi-ai-webui-view-playground.workspace = true
+bochi-ai-webui-view-pools.workspace = true
+bochi-ai-webui-view-quotas.workspace = true
+bochi-ai-webui-view-reference.workspace = true
+bochi-ai-webui-view-subscriptions.workspace = true
+bochi-ai-webui-view-teams.workspace = true
+bochi-ai-webui-view-users.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+
+[lints]
+workspace = true

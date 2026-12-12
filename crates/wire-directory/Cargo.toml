@@ -1,0 +1,15 @@
+[package]
+name = "bochi-ai-wire-directory"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+chrono.workspace = true
+bochi-ai-wire-session.workspace = true
+serde_json.workspace = true
+bochi-ai-wire-meta.workspace = true
+serde.workspace = true

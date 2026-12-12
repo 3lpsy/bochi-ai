@@ -1,0 +1,26 @@
+[package]
+name = "bochi-ai-webui-page-app"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-provider-playground.workspace = true
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-table.workspace = true
+bochi-ai-wire-usage.workspace = true
+chrono.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-wire-session.workspace = true
+bochi-ai-webui-client-session.workspace = true
+bochi-ai-webui-client-usage.workspace = true
+bochi-ai-webui-rum.workspace = true
+bochi-ai-webui-client.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+serde_json.workspace = true
+web-sys = { workspace = true, features = ["Window", "Location", "Document", "HtmlDialogElement", "HtmlElement", "DomRect", "MediaQueryList"] }
+wasm-bindgen.workspace = true
+
+[lints]
+workspace = true

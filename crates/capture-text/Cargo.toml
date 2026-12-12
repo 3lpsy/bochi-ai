@@ -1,0 +1,11 @@
+[package]
+name = "bochi-ai-capture-text"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json.workspace = true

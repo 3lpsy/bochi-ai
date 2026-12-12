@@ -1,0 +1,13 @@
+[package]
+name = "bochi-ai-migrations"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+sea-orm-migration.workspace = true
+hex.workspace = true
+sha2.workspace = true

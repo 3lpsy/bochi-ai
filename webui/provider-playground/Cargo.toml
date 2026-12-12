@@ -1,0 +1,22 @@
+[package]
+name = "bochi-ai-webui-provider-playground"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-meta.workspace = true
+bochi-ai-webui-client-playground.workspace = true
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+dioxus.workspace = true
+gloo-timers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+uuid = { workspace = true, features = ["js"] }
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["Window", "Storage", "Event", "EventTarget"] }
+
+[lints]
+workspace = true

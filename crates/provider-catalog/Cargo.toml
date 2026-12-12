@@ -1,0 +1,11 @@
+[package]
+name = "bochi-ai-provider-catalog"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-wire-providers.workspace = true

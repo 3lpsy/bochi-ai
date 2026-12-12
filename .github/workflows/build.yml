@@ -1,0 +1,28 @@
+name: Build
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install --locked just --version 1.59.0
+          cargo install --locked wasm-bindgen-cli --version 0.2.125
+      - run: just public-test
+      - run: just public-package
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bochi-ai-linux
+          path: target/bochi-ai-linux-*.tar.gz*
+          if-no-files-found: error

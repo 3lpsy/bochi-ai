@@ -1,0 +1,37 @@
+[package]
+name = "bochi-ai-subscriptions"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-trace-context.workspace = true
+bochi-ai-admin-audit.workspace = true
+bochi-ai-antigravity.workspace = true
+bochi-ai-wire-policy.workspace = true
+bochi-ai-wire-providers.workspace = true
+bochi-ai-provider-catalog.workspace = true
+bochi-ai-model-presets.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+bochi-ai-wire-pools.workspace = true
+bochi-ai-subscription-balancing.workspace = true
+validator.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-record-store.workspace = true
+bochi-ai-queries.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+sea-orm.workspace = true
+reqwest = { workspace = true, features = ["json","stream","rustls-tls"] }
+tokio = { workspace = true, features = ["rt","time","sync"] }
+chrono.workspace = true
+url.workspace = true
+base64.workspace = true
+sha2.workspace = true
+uuid = { workspace = true, features = ["v4"] }
+thiserror.workspace = true
+tracing.workspace = true
+futures-util.workspace = true
+
+[lints]
+workspace = true

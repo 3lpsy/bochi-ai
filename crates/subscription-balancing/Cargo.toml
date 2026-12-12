@@ -1,0 +1,15 @@
+[package]
+name = "bochi-ai-subscription-balancing"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-wire-pools.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+bochi-ai-wire-providers.workspace = true

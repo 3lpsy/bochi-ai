@@ -1,0 +1,80 @@
+/* Policies, OIDC sign-in, gateway settings, the playground and the API reference. Tokens come from system.css; components from kit.css. */
+.section-title { margin:var(--space-5) 0 var(--space-2); font-size:15px; }
+
+.oidc-layout { display:grid; grid-template-columns:minmax(0,920px) minmax(260px,320px); gap:var(--space-6); align-items:start; }
+.preview-panel { display:grid; gap:var(--space-3); padding:var(--space-4) var(--space-5); position:sticky; top:var(--space-5); }
+.preview-form { display:grid; gap:var(--space-3); justify-items:start; }
+.preview-form .field { width:100%; }
+.preview-result { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
+.mapping-table { display:grid; gap:var(--space-2); }
+.mapping-row { display:grid; grid-template-columns:minmax(0,1.2fr) 150px minmax(0,1.4fr) 32px; gap:var(--space-2); align-items:start; }
+.mapping-head { color:var(--muted); font-size:12px; font-weight:500; }
+.mapping-row .muted { display:block; padding:8px 0; }
+.mapping-row>[role=cell]>.icon-button { margin-top:2px; }
+
+.play-layout { display:grid; grid-template-columns:minmax(280px,360px) minmax(0,1fr); gap:var(--space-5); align-items:start; }
+.play-panel { display:grid; gap:var(--space-4); padding:var(--space-4) var(--space-5); min-width:0; }
+.play-panel textarea { resize:vertical; }
+/* Phones: the settings panel gives way to this button, which opens the same fields in a sheet. */
+.play-settings-open { width:100%; justify-content:flex-start; margin-bottom:var(--space-3); }
+.play-settings-summary { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:left; }
+.play-sheet { padding:0; }
+.play-params summary { cursor:pointer; font-size:13px; font-weight:500; }
+.play-param-row { display:grid; grid-template-columns:1fr 1fr; align-items:start; gap:var(--space-3); margin-top:var(--space-3); }
+.model-card { display:grid; grid-template-columns:repeat(auto-fit,minmax(80px,1fr)); gap:var(--space-2) var(--space-4); margin:calc(-1 * var(--space-2)) 0 0; padding:var(--space-3); border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--bg); }
+.model-card dt { color:var(--muted); font-size:12px; }
+.model-card dd { margin:2px 0 0; font-size:13px; font-variant-numeric:tabular-nums; }
+.play-head { display:flex; align-items:center; gap:var(--space-3); flex-wrap:wrap; }
+.play-head-actions { display:flex; gap:var(--space-2); margin-left:auto; }
+.play-chat { grid-template-rows:auto minmax(0,1fr) auto; min-height:min(640px,calc(100dvh - 200px)); }
+.chat-log { display:grid; align-content:start; gap:var(--space-3); max-height:calc(100dvh - 340px); min-height:240px; overflow:auto; padding-right:4px; }
+.chat-empty { margin:auto 0; text-align:center; }
+.chat-message { display:grid; gap:4px; max-width:86%; padding:10px 14px; border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--bg); }
+.chat-message.user { justify-self:end; background:var(--surface-2); }
+.chat-message.failed { border-color:color-mix(in srgb,var(--bad) 50%,transparent); color:var(--bad); }
+.chat-role { font-size:12px; font-weight:500; color:var(--muted); }
+.chat-text { font-size:14px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+/* Replies render as markdown (webui/markdown): normal flow, compact block spacing, code on a darker panel. */
+.chat-text .markdown { white-space:normal; display:grid; gap:var(--space-2); }
+.markdown > * { margin:0; } .markdown h3, .markdown h4 { font-size:14px; font-weight:600; }
+.markdown ul, .markdown ol { margin:0; padding-left:1.4em; } .markdown blockquote { margin:0; padding-left:var(--space-3); border-left:2px solid var(--line); color:var(--muted); }
+.markdown code { font-family:var(--code); font-size:13px; padding:1px 4px; border-radius:4px; background:var(--surface-2); }
+.markdown pre { margin:0; padding:var(--space-3); overflow-x:auto; border:1px solid var(--line-soft); border-radius:6px; background:var(--surface-2); white-space:pre; }
+.markdown pre code { padding:0; background:none; }
+.markdown-table { overflow-x:auto; } .markdown table { border-collapse:collapse; font-size:13px; } .markdown td { padding:4px 8px; border:1px solid var(--line-soft); }
+.chat-facts { display:flex; flex-wrap:wrap; gap:var(--space-3); font-size:12px; }
+.chat-composer { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--space-3); align-items:end; padding-top:var(--space-3); border-top:1px solid var(--line-soft); }
+.chat-composer textarea.control { height:auto; min-height:64px; padding:8px 10px; }
+
+@media (max-width: 1100px) {
+  .oidc-layout, .play-layout { grid-template-columns:1fr; }
+  .preview-panel { position:static; }
+}
+@media (max-width: 700px) {
+  .mapping-row { grid-template-columns:1fr 32px; }
+  .mapping-head { display:none; }
+}
+
+/* API reference: methods are categories, so they are neutral chips of one width. */
+.chip.method { min-width:58px; justify-content:center; color:var(--text); font-size:11px; font-weight:500; }
+.reference-notes { max-width:74ch; margin-top:var(--space-5); }
+.reference-notes p { margin-top:var(--space-2); color:var(--muted); font-size:13px; }
+
+/* Limits help (webui/limits-help): a collapsed explainer inside each form's Limits section. */
+.limits-help { padding:var(--space-3) var(--space-4); border:1px solid var(--line-soft); border-radius:var(--radius); background:var(--bg); font-size:13px; }
+.limits-help summary { cursor:pointer; color:var(--text); font-weight:500; }
+.limits-help dl { display:grid; gap:var(--space-2); margin:var(--space-3) 0 var(--space-2); }
+.limits-help dl div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:var(--space-3); }
+.limits-help dt { font-weight:500; }
+.limits-help dd { margin:0; color:var(--muted); }
+.limits-help p { margin:0; }
+@media (max-width:560px) { .limits-help dl div { grid-template-columns:1fr; gap:2px; } }
+
+/* Key detail: compact facts inside a panel and the chart's total line. */
+.mini-facts { display:grid; gap:6px; margin:0; font-size:13px; }
+.mini-facts div { display:grid; grid-template-columns:110px minmax(0,1fr); gap:var(--space-2); align-items:baseline; }
+.mini-facts dt { color:var(--muted); }
+.mini-facts dd { margin:0; min-width:0; overflow-wrap:anywhere; }
+.chart-total { margin:0; font-size:13px; }
+.chart-total strong { font-size:18px; font-variant-numeric:tabular-nums; }
+.section-bar .section-title { margin:0; }

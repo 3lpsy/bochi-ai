@@ -1,0 +1,23 @@
+[package]
+name = "bochi-ai-record-store"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+bochi-ai-admin-audit.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-migrations.workspace = true
+bochi-ai-trace-context.workspace = true
+bochi-ai-orm.workspace = true
+sea-orm.workspace = true
+sea-orm-migration.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+base64.workspace = true
+chacha20poly1305.workspace = true
+getrandom.workspace = true
+uuid.workspace = true

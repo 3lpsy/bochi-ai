@@ -1,0 +1,22 @@
+[package]
+name = "bochi-ai-handlers-identity"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+bochi-ai-access.workspace = true
+bochi-ai-oidc.workspace = true
+bochi-ai-queries.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-session.workspace = true
+chrono.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+validator.workspace = true

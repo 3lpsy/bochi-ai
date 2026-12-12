@@ -1,0 +1,32 @@
+[package]
+name = "bochi-ai-webui-view-subscriptions"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[dependencies]
+bochi-ai-webui-account-state.workspace = true
+bochi-ai-webui-client.workspace = true
+bochi-ai-webui-client-records.workspace = true
+bochi-ai-webui-day-usage.workspace = true
+bochi-ai-webui-format.workspace = true
+bochi-ai-webui-kit-core.workspace = true
+bochi-ai-webui-kit-form.workspace = true
+bochi-ai-webui-kit-overlay.workspace = true
+bochi-ai-webui-kit-table.workspace = true
+bochi-ai-webui-paths.workspace = true
+bochi-ai-webui-view-quotas.workspace = true
+bochi-ai-wire-meta.workspace = true
+bochi-ai-wire-models.workspace = true
+bochi-ai-wire-pools.workspace = true
+bochi-ai-wire-providers.workspace = true
+bochi-ai-wire-subscriptions.workspace = true
+chrono.workspace = true
+dioxus = { workspace = true, features = ["router"] }
+gloo-timers.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true
